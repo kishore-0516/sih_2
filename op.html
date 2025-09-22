@@ -1,0 +1,3215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>National Waste Management System - Prototype</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #0a5d36;
+            --secondary-color: #23a36e;
+            --accent-color: #ff9800;
+            --light-color: #f5f9f7;
+            --dark-color: #1a3b2d;
+            --citizen-color: #3498db;
+            --worker-color: #e67e22;
+            --admin-color: #9b59b6;
+            --champion-color: #2ecc71;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .government-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 10px 0;
+            border-bottom: 3px solid #ffc107;
+        }
+
+        .login-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .login-left {
+            background: linear-gradient(to bottom right, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .login-right {
+            padding: 40px;
+        }
+
+        .app-feature {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .app-feature i {
+            font-size: 24px;
+            margin-right: 15px;
+            color: var(--secondary-color);
+            background: var(--light-color);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .form-control {
+            padding: 12px 15px;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+        }
+
+        .btn-citizen {
+            background-color: var(--citizen-color);
+            color: white;
+        }
+
+        .btn-worker {
+            background-color: var(--worker-color);
+            color: white;
+        }
+
+        .btn-admin {
+            background-color: var(--admin-color);
+            color: white;
+        }
+
+        .btn-champion {
+            background-color: var(--champion-color);
+            color: white;
+        }
+
+        .login-type-btn {
+            border: 2px solid var(--primary-color);
+            padding: 10px;
+            text-align: center;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .login-type-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .system-stats {
+            background-color: var(--light-color);
+            padding: 40px 0;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 30px 0;
+            margin-top: auto;
+        }
+
+        .user-dashboard {
+            padding: 20px;
+            display: none;
+        }
+
+        .dashboard-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            height: 100%;
+            margin-bottom: 20px;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-card-header {
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .citizen-card {
+            background-color: var(--citizen-color);
+        }
+
+        .worker-card {
+            background-color: var(--worker-color);
+        }
+
+        .admin-card {
+            background-color: var(--admin-color);
+        }
+
+        .champion-card {
+            background-color: var(--champion-color);
+        }
+
+        .feature-card-body {
+            padding: 20px;
+            background: white;
+        }
+
+        .back-to-login {
+            cursor: pointer;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .user-type-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .forgot-password {
+            text-align: right;
+            margin-bottom: 15px;
+            cursor: pointer;
+            color: var(--primary-color);
+            font-size: 0.9rem;
+        }
+
+        .modal-content {
+            border-radius: 10px;
+        }
+
+        .detail-panel {
+            display: none;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .back-button {
+            cursor: pointer;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .complaint-item, .task-item, .report-item {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+        }
+
+        .complaint-item:hover, .task-item:hover, .report-item:hover {
+            background-color: #f8f9fa;
+        }
+
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .status-inprogress {
+            background-color: #cce5ff;
+            color: #004085;
+        }
+
+        .status-resolved {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .photo-documentation-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .photo-item {
+            width: 150px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .photo-placeholder {
+            height: 100px;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+        }
+
+        .photo-actions {
+            padding: 8px;
+            text-align: center;
+            background-color: #f8f9fa;
+        }
+
+        .rating-system {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .rating-star {
+            font-size: 24px;
+            color: #ddd;
+            cursor: pointer;
+        }
+
+        .rating-star.active {
+            color: #ffc107;
+        }
+
+        .reward-penalty-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .reward-penalty-table th, .reward-penalty-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+
+        .reward-penalty-table th {
+            background-color: #f2f2f2;
+        }
+
+        .route-map {
+            height: 300px;
+            background-color: #f0f0f0;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .issue-report-form {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .analytics-chart {
+            height: 250px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .user-management-table {
+            width: 100%;
+        }
+
+        .zone-map {
+            height: 400px;
+            background-color: #f0f0f0;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .industry-table {
+            width: 100%;
+        }
+
+        .compliance-report {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .event-calendar {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+            margin-bottom: 20px;
+        }
+
+        .calendar-day {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+            border-radius: 4px;
+        }
+
+        .calendar-day.active {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .session-list {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .session-item {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .volunteer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .volunteer-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .achievement-badge {
+            display: inline-block;
+            background-color: #ffc107;
+            color: #333;
+            padding: 5px 10px;
+            border-radius: 20px;
+            margin: 5px;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .user-type-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .photo-documentation-container {
+                justify-content: center;
+            }
+
+            .volunteer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Custom message box */
+        #messageBoxOverlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        #messageBox {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 400px;
+        }
+
+        #messageBox button {
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex flex-col min-h-screen">
+    <div id="messageBoxOverlay">
+        <div id="messageBox">
+            <p id="messageText" class="mb-4"></p>
+            <button id="messageBoxClose" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded">OK</button>
+        </div>
+    </div>
+
+    <div class="government-header text-center">
+        <div class="container">
+            <h4><i class="fas fa-shield-alt me-2"></i>IN Government of India</h4>
+            <h1>National Waste Management System</h1>
+        </div>
+    </div>
+
+    <main class="flex-grow">
+        <!-- Login Section -->
+        <div class="container login-container" id="login-section">
+            <div class="row">
+                <div class="col-md-6 login-left">
+                    <h2 class="mb-4">Towards a Cleaner India</h2>
+                    <p class="mb-4">A comprehensive digital platform for efficient waste management, citizen engagement, and environmental sustainability.</p>
+
+                    <div class="app-feature">
+                        <i class="fas fa-recycle"></i>
+                        <div>
+                            <h5>Waste Tracking</h5>
+                            <p>Monitor waste collection vehicles in real-time</p>
+                        </div>
+                    </div>
+
+                    <div class="app-feature">
+                        <i class="fas fa-tasks"></i>
+                        <div>
+                            <h5>Complaint Management</h5>
+                            <p>Register and track waste-related complaints</p>
+                        </div>
+                    </div>
+
+                    <div class="app-feature">
+                        <i class="fas fa-shopping-cart"></i>
+                        <div>
+                            <h5>Scrap Marketplace</h5>
+                            <p>Sell your recyclables directly to companies</p>
+                        </div>
+                    </div>
+
+                    <div class="app-feature">
+                        <i class="fas fa-award"></i>
+                        <div>
+                            <h5>Reward System</h5>
+                            <p>Get rewarded for proper waste segregation</p>
+                        </div>
+                    </div>
+
+                    <div class="app-feature">
+                        <i class="fas fa-hands-helping"></i>
+                        <div>
+                            <h5>Green Champions</h5>
+                            <p>Volunteers driving change in their communities</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 login-right">
+                    <h3 class="text-center mb-4" id="login-title">Citizen Login</h3>
+                    <p class="text-center mb-4">Access your waste management portal</p>
+
+                    <div class="mb-3">
+                        <label class="form-label" id="email-label">Email Address</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                            <input type="email" class="form-control" id="email" placeholder="Enter your email address">
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Password</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                            <input type="password" class="form-control" id="password" placeholder="Enter your password">
+                        </div>
+                        <div class="forgot-password" data-bs-toggle="modal" data-bs-target="#forgotPasswordModal">
+                            <i class="fas fa-key me-1"></i> Forgot Password?
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <button class="btn w-100" id="login-button">Sign In to Dashboard</button>
+                    </div>
+
+                    <hr>
+
+                    <div class="text-center">
+                        <p class="mb-2">Login as:</p>
+                        <div class="user-type-grid mb-4">
+                            <div class="login-type-btn active" data-type="citizen">Citizen</div>
+                            <div class="login-type-btn" data-type="worker">Worker</div>
+                            <div class="login-type-btn" data-type="admin">Admin</div>
+                            <div class="login-type-btn" data-type="champion">Green Champion</div>
+                        </div>
+                    </div>
+
+                    <div class="support-info text-center">
+                        <p><strong>Need Technical Support?</strong></p>
+                        <p><i class="fas fa-phone-alt me-2"></i>1800-WASTE-HELP</p>
+                        <p class="small">Available 24/7 for government officials</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Sections (hidden by default) -->
+        <!-- Citizen Dashboard -->
+        <div class="container user-dashboard" id="citizen-dashboard">
+            <a class="back-to-login"><i class="fas fa-arrow-left"></i> Back to Login</a>
+            <div class="dashboard-header">
+                <h2><i class="fas fa-user me-2"></i> Citizen Dashboard</h2>
+                <p>Welcome, Citizen! Manage your waste disposal and track services</p>
+            </div>
+
+            <div class="row" id="main-dashboard-menu-citizen">
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-card-header citizen-card">
+                            <i class="fas fa-user-circle fa-2x mb-2"></i>
+                            <h5>Citizen Profile</h5>
+                        </div>
+                        <div class="feature-card-body">
+                            <p>Manage your personal information, address, and preferences</p>
+                            <button class="btn btn-citizen w-100" data-panel-target="citizen-profile-panel">Manage Profile</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-card-header citizen-card">
+                            <i class="fas fa-comment-dots fa-2x mb-2"></i>
+                            <h5>Complaint System</h5>
+                        </div>
+                        <div class="feature-card-body">
+                            <p>Register complaints about waste management issues</p>
+                            <button class="btn btn-citizen w-100" data-panel-target="complaint-system-panel">File Complaint</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-card-header citizen-card">
+                            <i class="fas fa-truck fa-2x mb-2"></i>
+                            <h5>Vehicle Tracking</h5>
+                        </div>
+                        <div class="feature-card-body">
+                            <p>Track waste collection vehicles in real-time</p>
+                            <button class="btn btn-citizen w-100" data-panel-target="vehicle-tracking-panel">View Tracking</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-card-header citizen-card">
+                            <i class="fas fa-shopping-cart fa-2x mb-2"></i>
+                            <h5>Scrap Sale</h5>
+                        </div>
+                        <div class="feature-card-body">
+                            <p>Sell your recyclable waste directly to companies</p>
+                            <button class="btn btn-citizen w-100" data-action="scrap-sale">Sell Scrap</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-card-header citizen-card">
+                            <i class="fas fa-calendar-alt fa-2x mb-2"></i>
+                            <h5>Collection Schedule</h5>
+                        </div>
+                        <div class="feature-card-body">
+                            <p>View your waste collection schedule and set reminders</p>
+                            <button class="btn btn-citizen w-100" data-action="collection-schedule">View Schedule</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-card-header citizen-card">
+                            <i class="fas fa-graduation-cap fa-2x mb-2"></i>
+                            <h5>Awareness & Training</h5>
+                        </div>
+                        <div class="feature-card-body">
+                            <p>Learn about proper waste segregation and management</p>
+                            <button class="btn btn-citizen w-100" data-action="awareness-training">Access Training</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="citizen-profile-panel" class="detail-panel">
+                <a href="#" class="back-button" data-back-to-dashboard-main="citizen-dashboard"><i class="fas fa-arrow-left"></i> Back</a>
+                <h3>Citizen Profile</h3>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card mb-3">
+                            <div class="card-header bg-primary text-white">
+                                Personal Information
+                            </div>
+                            <div class="card-body">
+                                <p><strong>Name:</strong> Rajesh Kumar</p>
+                                <p><strong>Email:</strong> rajesh.kumar@example.com</p>
+                                <p><strong>Phone:</strong> +91 9876543210</p>
+                                <p><strong>Address:</strong> 123 Green Avenue, Bengaluru, Karnataka</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header bg-primary text-white">
+                                Waste Management Stats
+                            </div>
+                            <div class="card-body">
+                                <p><strong>Segregation Score:</strong> 85% <span class="badge bg-success">Excellent</span></p>
+                                <p><strong>Total Complaints Filed:</strong> 3</p>
+                                <p><strong>Reward Points:</strong> 450</p>
+                                <p><strong>Recycling Contribution:</strong> 120 kg</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <button class="btn btn-primary">Edit Profile</button>
+                    <button class="btn btn-outline-secondary">Change Password</button>
+                </div>
+            </div>
+            <div id="complaint-system-panel" class="detail-panel">
+                <a href="#" class="back-button" data-back-to-dashboard-main="citizen-dashboard"><i class="fas fa-arrow-left"></i> Back</a>
+                <h3>Complaint System</h3>
+
+                <div class="card mb-4">
+                    <div class="card-header bg-primary text-white">
+                        File New Complaint
+                    </div>
+                    <div class="card-body">
+                        <form id="complaint-form">
+                            <div class="mb-3">
+                                <label class="form-label">Complaint Type</label>
+                                <select class="form-select" id="complaint-type">
+                                    <option value="">Select Type</option>
+                                    <option value="Overflowing Bin">Overflowing Bin</option>
+                                    <option value="Missed Collection">Missed Collection</option>
+                                    <option value="Improper Segregation">Improper Segregation</option>
+                                    <option value="Illegal Dumping">Illegal Dumping</option>
+                                    <option value="Other Issue">Other Issue</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Description</label>
+                                <textarea class="form-control" id="complaint-description" rows="3" placeholder="Describe the issue in detail"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Location</label>
+                                <input type="text" class="form-control" id="complaint-location" value="123 Green Avenue, Bengaluru">
+                            </div>
+                            <button type="button" class="btn btn-primary" id="submit-complaint-btn">Submit Complaint</button>
+                        </form>
+                    </div>
+                </div>
+
+                <h4>Your Previous Complaints</h4>
+                <div class="list-group" id="complaint-list">
+                    <!-- Complaints will be dynamically added here -->
+                </div>
+            </div>
+
+            <div id="vehicle-tracking-panel" class="detail-panel">
+                <a href="#" class="back-button" data-back-to-dashboard-main="citizen-dashboard"><i class="fas fa-arrow-left"></i> Back</a>
+                <h3>Vehicle Tracking</h3>
+
+                <div class="card mb-4">
+                    <div class="card-header bg-primary text-white">
+                        Live Vehicle Tracking
+                    </div>
+                    <div class="card-body">
+                        <div id="map-placeholder" style="height: 300px; background-color: #f0f0f0; display: flex; align-items: center; justify-content: center; border-radius: 8px;">
+                            <p class="text-center">
+                                <i class="fas fa-map-marked-alt fa-3x mb-3 text-muted"></i><br>
+                                Live tracking map would be displayed here
+                            </p>
+                        </div>
+
+                        <div class="mt-4">
+                            <h5>Current Collection Vehicle</h5>
+                            <p><strong>Vehicle ID:</strong> WM-BLR-4872</p>
+                            <p><strong>Driver:</strong> Suresh Kumar</p>
+                            <p><strong>Current Location:</strong> 2nd Cross, Green Avenue (800m away)</p>
+                            <p><strong>Estimated Arrival:</strong> 15-20 minutes</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h4>Today's Collection Schedule</h4>
+                <div class="card">
+                    <div class="card-body">
+                        <p><strong>Zone:</strong> Green Avenue Area</p>
+                        <p><strong>Scheduled Time:</strong> 9:00 AM - 11:00 AM</p>
+                        <p><strong>Status:</strong> <span class="badge bg-info">In Progress</span></p>
+                        <p><strong>Next Collection:</strong> Tomorrow, 9:00 AM</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Worker Dashboard -->
+        <div class="container user-dashboard" id="worker-dashboard">
+            <a class="back-to-login"><i class="fas fa-arrow-left"></i> Back to Login</a>
+            <div class="dashboard-header">
+                <h2><i class="fas fa-hard-hat me-2"></i> Worker Dashboard</h2>
+                <p>Welcome, Waste Management Worker! Manage your tasks and reports</p>
+            </div>
+
+            <div class="row" id="main-dashboard-menu-worker">
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-card-header worker-card">
+                            <i class="fas fa-tasks fa-2x mb-2"></i>
+                            <h5>Task Assignments</h5>
+                        </div>
+                        <div class="feature-card-body">
+                            <p>View your assigned tasks and collection schedules</p>
+                            <button class="btn btn-worker w-100" data-panel-target="worker-tasks-panel">View Tasks</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-card-header worker-card">
+                            <i class="fas fa-camera fa-2x mb-2"></i>
+                            <h5>Photo Documentation</h5>
+                        </div>
+                        <div class="feature-card-body">
+                            <p>Upload before and after photos of waste collection</p>
+                            <button class="btn btn-worker w-100" data-panel-target="photo-documentation-panel">Upload Photos</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-card-header worker-card">
+                            <i class="fas fa-clipboard-check fa-2x mb-2"></i>
+                            <h5>Segregation Verification</h5>
+                        </div>
+                        <div class="feature-card-body">
+                            <p>Verify citizen waste segregation and assign ratings</p>
+                            <button class="btn btn-worker w-100" data-panel-target="segregation-verification-panel">Verify Segregation</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-card-header worker-card">
+                            <i class="fas fa-medal fa-2x mb-2"></i>
+                            <h5>Reward/Penalty System</h5>
+                        </div>
+                        <div class="feature-card-body">
+                            <p>Issue rewards or penalties based on segregation quality</p>
+                            <button class="btn btn-worker w-100" data-panel-target="reward-system-panel">Manage Rewards</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-card-header worker-card">
+                            <i class="fas fa-route fa-2x mb-2"></i>
+                            <h5>Collection Route</h5>
+                        </div>
+                        <div class="feature-card-body">
+                            <p>View your optimized collection route for the day</p>
+                            <button class="btn btn-worker w-100" data-panel-target="collection-route-panel">View Route</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-card-header worker-card">
+                            <i class="fas fa-exclamation-circle fa-2x mb-2"></i>
+                            <h5>Issue Reporting</h5>
+                        </div>
+                        <div class="feature-card-body">
+                            <p>Report issues encountered during collection</p>
+                            <button class="btn btn-worker w-100" data-panel-target="issue-reporting-panel">Report Issue</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="worker-tasks-panel" class="detail-panel">
+                <a href="#" class="back-button" data-back-to-dashboard-main="worker-dashboard"><i class="fas fa-arrow-left"></i> Back</a>
+                <h3>Task Assignments</h3>
+
+                <div class="card mb-4">
+                    <div class="card-header bg-warning text-dark">
+                        Today's Tasks - Wednesday, August 16, 2023
+                    </div>
+                    <div class="card-body">
+                        <div class="list-group">
+                            <div class="task-item list-group-item">
+                                <div class="d-flex justify-content-between">
+                                    <h5>Green Avenue Area Collection</h5>
+                                    <span class="badge bg-primary">Scheduled: 9:00 AM</span>
+                                </div>
+                                <p><strong>Status:</strong> <span class="badge bg-success">Completed</span></p>
+                                <p><strong>Households:</strong> 45/45 completed</p>
+                                <p><strong>Waste Collected:</strong> 320 kg</p>
+                            </div>
+                            <div class="task-item list-group-item">
+                                <div class="d-flex justify-content-between">
+                                    <h5>Park Road Area Collection</h5>
+                                    <span class="badge bg-primary">Scheduled: 11:30 AM</span>
+                                </div>
+                                <p><strong>Status:</strong> <span class="badge bg-info">In Progress</span></p>
+                                <p><strong>Households:</strong> 22/38 completed</p>
+                                <p><strong>Next Stop:</strong> 24, Park Road</p>
+                            </div>
+                            <div class="task-item list-group-item">
+                                <div class="d-flex justify-content-between">
+                                    <h5>Commercial Street Collection</h5>
+                                    <span class="badge bg-primary">Scheduled: 2:00 PM</span>
+                                </div>
+                                <p><strong>Status:</strong> <span class="badge bg-secondary">Pending</span></p>
+                                <p><strong>Est. Duration:</strong> 2 hours</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h4>Weekly Performance</h4>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <p><strong>Total Collections:</strong> 187 households</p>
+                                <p><strong>Average Rating:</strong> 4.6/5.0 <i class="fas fa-star text-warning"></i></p>
+                            </div>
+                            <div class="col-md-6">
+                                <p><strong>Waste Collected:</strong> 1,240 kg</p>
+                                <p><strong>Recycling Rate:</strong> 68%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="photo-documentation-panel" class="detail-panel">
+                <a href="#" class="back-button" data-back-to-dashboard-main="worker-dashboard"><i class="fas fa-arrow-left"></i> Back</a>
+                <h3>Photo Documentation</h3>
+
+                <div class="card mb-4">
+                    <div class="card-header bg-warning text-dark">
+                        Upload Collection Photos
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label class="form-label">Select Collection Point</label>
+                            <select class="form-select" id="collection-point">
+                                <option value="">Select Collection Point</option>
+                                <option value="Green Avenue - House 12">Green Avenue - House 12</option>
+                                <option value="Park Road - Apartment Complex">Park Road - Apartment Complex</option>
+                                <option value="Commercial Street - Shop 45">Commercial Street - Shop 45</option>
+                            </select>
+                        </div>
+
+                        <div class="photo-documentation-container">
+                            <div class="photo-item">
+                                <div class="photo-placeholder">
+                                    <i class="fas fa-camera fa-2x"></i>
+                                </div>
+                                <div class="photo-actions">
+                                    <button class="btn btn-sm btn-primary w-100" data-action="take-photo" data-photo-type="before">
+                                        <i class="fas fa-plus me-1"></i> Before
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="photo-item">
+                                <div class="photo-placeholder">
+                                    <i class="fas fa-camera fa-2x"></i>
+                                </div>
+                                <div class="photo-actions">
+                                    <button class="btn btn-sm btn-success w-100" data-action="take-photo" data-photo-type="after">
+                                        <i class="fas fa-plus me-1"></i> After
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Additional Notes</label>
+                            <textarea class="form-control" id="photo-notes" rows="3" placeholder="Add any notes about the collection"></textarea>
+                        </div>
+
+                        <button class="btn btn-warning" id="submit-photos-btn">Submit Documentation</button>
+                    </div>
+                </div>
+
+                <h4>Recent Photo Documentations</h4>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped" id="photo-docs-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Location</th>
+                                        <th>Before Photo</th>
+                                        <th>After Photo</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Photo docs will be dynamically added here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="segregation-verification-panel" class="detail-panel">
+                <a href="#" class="back-button" data-back-to-dashboard-main="worker-dashboard"><i class="fas fa-arrow-left"></i> Back</a>
+                <h3>Segregation Verification</h3>
+
+                <div class="card mb-4">
+                    <div class="card-header bg-warning text-dark">
+                        Verify Citizen Waste Segregation
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label class="form-label">Select Citizen/Household</label>
+                            <select class="form-select" id="citizen-select">
+                                <option value="">Select Citizen</option>
+                                <option value="Rajesh Kumar (Green Ave - H12)">Rajesh Kumar (Green Ave - H12)</option>
+                                <option value="Priya Sharma (Park Rd - Apt 5B)">Priya Sharma (Park Rd - Apt 5B)</option>
+                                <option value="Mohammed Khan (Commercial St - S45)">Mohammed Khan (Commercial St - S45)</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Segregation Quality</label>
+                            <div class="rating-system">
+                                <span class="rating-star" data-value="1"><i class="fas fa-star"></i></span>
+                                <span class="rating-star" data-value="2"><i class="fas fa-star"></i></span>
+                                <span class="rating-star" data-value="3"><i class="fas fa-star"></i></span>
+                                <span class="rating-star" data-value="4"><i class="fas fa-star"></i></span>
+                                <span class="rating-star" data-value="5"><i class="fas fa-star"></i></span>
+                            </div>
+                            <div id="rating-text">Please select a rating</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Observations</label>
+                            <textarea class="form-control" id="segregation-observations" rows="3" placeholder="Add observations about waste segregation"></textarea>
+                        </div>
+
+                        <button class="btn btn-warning" id="submit-verification-btn">Submit Verification</button>
+                    </div>
+                </div>
+
+                <h4>Recent Verifications</h4>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped" id="verifications-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Citizen</th>
+                                        <th>Rating</th>
+                                        <th>Observations</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Verifications will be dynamically added here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="reward-system-panel" class="detail-panel">
+                <a href="#" class="back-button" data-back-to-dashboard-main="worker-dashboard"><i class="fas fa-arrow-left"></i> Back</a>
+                <h3>Reward/Penalty System</h3>
+
+                <div class="card mb-4">
+                    <div class="card-header bg-warning text-dark">
+                        Assign Rewards or Penalties
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label class="form-label">Select Citizen/Household</label>
+                            <select class="form-select" id="reward-citizen">
+                                <option value="">Select Citizen</option>
+                                <option value="Rajesh Kumar (Green Ave - H12)">Rajesh Kumar (Green Ave - H12)</option>
+                                <option value="Priya Sharma (Park Rd - Apt 5B)">Priya Sharma (Park Rd - Apt 5B)</option>
+                                <option value="Mohammed Khan (Commercial St - S45)">Mohammed Khan (Commercial St - S45)</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Action Type</label>
+                            <select class="form-select" id="action-type">
+                                <option value="">Select Action</option>
+                                <option value="reward">Reward - Good Segregation</option>
+                                <option value="penalty">Penalty - Poor Segregation</option>
+                                <option value="warning">Warning - First Offense</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Points</label>
+                            <input type="number" class="form-control" id="reward-points" placeholder="Enter points">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Reason</label>
+                            <textarea class="form-control" id="reward-reason" rows="3" placeholder="Explain the reason for reward/penalty"></textarea>
+                        </div>
+
+                        <button class="btn btn-warning" id="submit-reward-penalty-btn">Submit Action</button>
+                    </div>
+                </div>
+
+                <h4>Reward/Penalty History</h4>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="reward-penalty-table" id="reward-penalty-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Citizen</th>
+                                        <th>Type</th>
+                                        <th>Points</th>
+                                        <th>Reason</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- History will be dynamically added here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="collection-route-panel" class="detail-panel">
+                <a href="#" class="back-button" data-back-to-dashboard-main="worker-dashboard"><i class="fas fa-arrow-left"></i> Back</a>
+                <h3>Collection Route</h3>
+
+                <div class="card mb-4">
+                    <div class="card-header bg-warning text-dark">
+                        Today's Optimized Collection Route
+                    </div>
+                    <div class="card-body">
+                        <div class="route-map">
+                            <p class="text-center">
+                                <i class="fas fa-route fa-3x mb-3 text-muted"></i><br>
+                                Optimized collection route map would be displayed here
+                            </p>
+                        </div>
+
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <h5>Route Details</h5>
+                                <p><strong>Total Stops:</strong> 38</p>
+                                <p><strong>Estimated Distance:</strong> 12.5 km</p>
+                                <p><strong>Estimated Time:</strong> 3 hours 15 minutes</p>
+                            </div>
+                            <div class="col-md-6">
+                                <h5>Progress</h5>
+                                <div class="progress mb-2">
+                                    <div class="progress-bar" role="progressbar" style="width: 65%;" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100">65% Complete</div>
+                                </div>
+                                <p><strong>Completed:</strong> 25/38 stops</p>
+                                <p><strong>Remaining Time:</strong> ~1 hour 10 minutes</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h4>Route Sequence</h4>
+                <div class="card">
+                    <div class="card-body">
+                        <ol>
+                            <li>Green Avenue - Houses 1-10</li>
+                            <li>Park Road - Apartments A-D</li>
+                            <li>Commercial Street - Shops 1-25</li>
+                            <li>Green Avenue - Houses 11-20</li>
+                            <li>Community Center</li>
+                            <li>Park Road - Apartments E-H</li>
+                            <li>Commercial Street - Shops 26-50</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <div id="issue-reporting-panel" class="detail-panel">
+                <a href="#" class="back-button" data-back-to-dashboard-main="worker-dashboard"><i class="fas fa-arrow-left"></i> Back</a>
+                <h3>Issue Reporting</h3>
+
+                <div class="card mb-4">
+                    <div class="card-header bg-warning text-dark">
+                        Report Collection Issues
+                    </div>
+                    <div class="card-body">
+                        <div class="issue-report-form">
+                            <div class="mb-3">
+                                <label class="form-label">Issue Type</label>
+                                <select class="form-select" id="issue-type">
+                                    <option value="">Select Issue Type</option>
+                                    <option value="Damaged Bin">Damaged Bin</option>
+                                    <option value="Access Issue">Access Issue</option>
+                                    <option value="Vehicle Problem">Vehicle Problem</option>
+                                    <option value="Safety Concern">Safety Concern</option>
+                                    <option value="Other Issue">Other Issue</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Location</label>
+                                <input type="text" class="form-control" id="issue-location" placeholder="Enter issue location">
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Description</label>
+                                <textarea class="form-control" id="issue-description" rows="3" placeholder="Describe the issue in detail"></textarea>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Priority</label>
+                                <select class="form-select" id="issue-priority">
+                                    <option value="low">Low</option>
+                                    <option value="medium" selected>Medium</option>
+                                    <option value="high">High</option>
+                                    <option value="urgent">Urgent</option>
+                                </select>
+                            </div>
+
+                            <button class="btn btn-warning" id="submit-issue-report-btn">Submit Report</button>
+                        </div>
+                    </div>
+                </div>
+
+                <h4>Recent Issue Reports</h4>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped" id="issue-reports-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Type</th>
+                                        <th>Location</th>
+                                        <th>Priority</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Issue reports will be dynamically added here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div class="container user-dashboard" id="admin-dashboard">
+            <a class="back-to-login"><i class="fas fa-arrow-left"></i> Back to Login</a>
+            <div class="dashboard-header">
+                <h2><i class="fas fa-cog me-2"></i> Administrator Dashboard</h2>
+                <p>Welcome, Administrator! Monitor system performance and manage users</p>
+            </div>
+
+            <div class="row" id="main-dashboard-menu-admin">
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-card-header admin-card">
+                            <i class="fas fa-chart-line fa-2x mb-2"></i>
+                            <h5>System Analytics</h5>
+                        </div>
+                        <div class="feature-card-body">
+                            <p>View waste management metrics and system performance</p>
+                            <button class="btn btn-admin w-100" data-panel-target="system-analytics-panel">View Analytics</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-card-header admin-card">
+                            <i class="fas fa-users-cog fa-2x mb-2"></i>
+                            <h5>User Management</h5>
+                        </div>
+                        <div class="feature-card-body">
+                            <p>Manage citizens, workers, and green champions</p>
+                            <button class="btn btn-admin w-100" data-panel-target="user-management-panel">Manage Users</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-card-header admin-card">
+                            <i class="fas fa-money-bill-wave fa-2x mb-2"></i>
+                            <h5>Incentive Management</h5>
+                        </div>
+                        <div class="feature-card-body">
+                            <p>Configure and monitor reward and penalty systems</p>
+                            <button class="btn btn-admin w-100" data-panel-target="incentive-management-panel">Manage Incentives</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-card-header admin-card">
+                            <i class="fas fa-map-marked-alt fa-2x mb-2"></i>
+                            <h5>Zone Management</h5>
+                        </div>
+                        <div class="feature-card-body">
+                            <p>Assign areas to workers and green champions</p>
+                            <button class="btn btn-admin w-100" data-panel-target="zone-management-panel">Manage Zones</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-card-header admin-card">
+                            <i class="fas fa-industry fa-2x mb-2"></i>
+                            <h5>Industry Coordination</h5>
+                        </div>
+                        <div class="feature-card-body">
+                            <p>Coordinate with recycling industries and scrap dealers</p>
+                            <button class="btn btn-admin w-100" data-panel-target="industry-coordination-panel">Manage Industries</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-card-header admin-card">
+                            <i class="fas fa-file-alt fa-2x mb-2"></i>
+                            <h5>Compliance Reports</h5>
+                        </div>
+                        <div class="feature-card-body">
+                            <p>Generate compliance reports and regulatory documents</p>
+                            <button class="btn btn-admin w-100" data-panel-target="compliance-reports-panel">Generate Reports</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="system-analytics-panel" class="detail-panel">
+                <a href="#" class="back-button" data-back-to-dashboard-main="admin-dashboard"><i class="fas fa-arrow-left"></i> Back</a>
+                <h3>System Analytics</h3>
+
+                <div class="row mb-4">
+                    <div class="col-md-3">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h2 id="registered-users-count">12,487</h2>
+                                <p>Registered Users</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h2 id="active-workers-count">342</h2>
+                                <p>Active Workers</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h2 id="collection-efficiency-rate">78%</h2>
+                                <p>Collection Efficiency</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h2 id="segregation-compliance-rate">64%</h2>
+                                <p>Segregation Compliance</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card mb-4">
+                    <div class="card-header bg-primary text-white">
+                        Waste Collection Trends
+                    </div>
+                    <div class="card-body">
+                        <div class="analytics-chart">
+                            <p class="text-center">
+                                <i class="fas fa-chart-bar fa-3x mb-3 text-muted"></i><br>
+                                Collection trends chart would be displayed here
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        Regional Performance
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-striped" id="regional-performance-table">
+                            <thead>
+                                <tr>
+                                    <th>Zone</th>
+                                    <th>Complaints</th>
+                                    <th>Collection Rate</th>
+                                    <th>Segregation Score</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Regional performance data will be dynamically added here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="user-management-panel" class="detail-panel">
+                <a href="#" class="back-button" data-back-to-dashboard-main="admin-dashboard"><i class="fas fa-arrow-left"></i> Back</a>
+                <h3>User Management</h3>
+
+                <div class="card mb-4">
+                    <div class="card-header bg-primary text-white">
+                        Manage System Users
+                    </div>
+                    <div class="card-body">
+                        <ul class="nav nav-tabs" id="userManagementTabs" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="citizens-tab" data-bs-toggle="tab" data-bs-target="#citizens" type="button" role="tab">Citizens</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="workers-tab" data-bs-toggle="tab" data-bs-target="#workers" type="button" role="tab">Workers</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="champions-tab" data-bs-toggle="tab" data-bs-target="#champions" type="button" role="tab">Green Champions</button>
+                            </li>
+                        </ul>
+
+                        <div class="tab-content p-3" id="userManagementTabsContent">
+                            <div class="tab-pane fade show active" id="citizens" role="tabpanel">
+                                <div class="table-responsive">
+                                    <table class="user-management-table" id="citizen-management-table">
+                                        <thead>
+                                            <tr>
+                                                <th>ID</th>
+                                                <th>Name</th>
+                                                <th>Address</th>
+                                                <th>Segregation Score</th>
+                                                <th>Reward Points</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <!-- Citizen data will be dynamically added here -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <div class="tab-pane fade" id="workers" role="tabpanel">
+                                <div class="table-responsive">
+                                    <table class="user-management-table" id="worker-management-table">
+                                        <thead>
+                                            <tr>
+                                                <th>ID</th>
+                                                <th>Name</th>
+                                                <th>Zone</th>
+                                                <th>Performance</th>
+                                                <th>Status</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <!-- Worker data will be dynamically added here -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <div class="tab-pane fade" id="champions" role="tabpanel">
+                                <div class="table-responsive">
+                                    <table class="user-management-table" id="champion-management-table">
+                                        <thead>
+                                            <tr>
+                                                <th>ID</th>
+                                                <th>Name</th>
+                                                <th>Zone</th>
+                                                <th>Events Conducted</th>
+                                                <th>Impact Score</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <!-- Champion data will be dynamically added here -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="incentive-management-panel" class="detail-panel">
+                <a href="#" class="back-button" data-back-to-dashboard-main="admin-dashboard"><i class="fas fa-arrow-left"></i> Back</a>
+                <h3>Incentive Management</h3>
+
+                <div class="card mb-4">
+                    <div class="card-header bg-primary text-white">
+                        Configure Reward System
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5>Reward Points Configuration</h5>
+                                <div class="mb-3">
+                                    <label class="form-label">Points for Excellent Segregation (5 stars)</label>
+                                    <input type="number" class="form-control" value="50">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Points for Good Segregation (4 stars)</label>
+                                    <input type="number" class="form-control" value="30">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Points for Average Segregation (3 stars)</label>
+                                    <input type="number" class="form-control" value="10">
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <h5>Penalty Points Configuration</h5>
+                                <div class="mb-3">
+                                    <label class="form-label">Penalty for Poor Segregation (2 stars)</label>
+                                    <input type="number" class="form-control" value="-20">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Penalty for Very Poor Segregation (1 star)</label>
+                                    <input type="number" class="form-control" value="-40">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Penalty for No Segregation</label>
+                                    <input type="number" class="form-control" value="-50">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Reward Thresholds</label>
+                            <div class="input-group mb-2">
+                                <span class="input-group-text">Bronze Level</span>
+                                <input type="number" class="form-control" value="100">
+                                <span class="input-group-text">points</span>
+                            </div>
+                            <div class="input-group mb-2">
+                                <span class="input-group-text">Silver Level</span>
+                                <input type="number" class="form-control" value="300">
+                                <span class="input-group-text">points</span>
+                            </div>
+                            <div class="input-group">
+                                <span class="input-group-text">Gold Level</span>
+                                <input type="number" class="form-control" value="500">
+                                <span class="input-group-text">points</span>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-primary">Save Configuration</button>
+                    </div>
+                </div>
+
+                <h4>Reward Redemption Options</h4>
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Reward</th>
+                                        <th>Points Required</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>₹100 Shopping Voucher</td>
+                                        <td>200</td>
+                                        <td><span class="badge bg-success">Active</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-warning">Edit</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Movie Tickets (2 persons)</td>
+                                        <td>300</td>
+                                        <td><span class="badge bg-success">Active</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-warning">Edit</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Electricity Bill Discount (10%)</td>
+                                        <td>400</td>
+                                        <td><span class="badge bg-secondary">Inactive</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-warning">Edit</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <h4>System Incentive Statistics</h4>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-3 text-center">
+                                <h3>4,250</h3>
+                                <p>Total Rewards Given</p>
+                            </div>
+                            <div class="col-md-3 text-center">
+                                <h3>1,240</h3>
+                                <p>Active Reward Claims</p>
+                            </div>
+                            <div class="col-md-3 text-center">
+                                <h3>78%</h3>
+                                <p>Redemption Rate</p>
+                            </div>
+                            <div class="col-md-3 text-center">
+                                <h3>₹84,500</h3>
+                                <p>Total Savings</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="zone-management-panel" class="detail-panel">
+                <a href="#" class="back-button" data-back-to-dashboard-main="admin-dashboard"><i class="fas fa-arrow-left"></i> Back</a>
+                <h3>Zone Management</h3>
+
+                <div class="card mb-4">
+                    <div class="card-header bg-primary text-white">
+                        Zone Assignment
+                    </div>
+                    <div class="card-body">
+                        <div class="zone-map">
+                            <p class="text-center">
+                                <i class="fas fa-map fa-3x mb-3 text-muted"></i><br>
+                                Interactive zone map would be displayed here
+                            </p>
+                        </div>
+
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <h5>Assign Worker to Zone</h5>
+                                <div class="mb-3">
+                                    <label class="form-label">Select Worker</label>
+                                    <select class="form-select">
+                                        <option value="">Select Worker</option>
+                                        <option value="worker1">Suresh Kumar (W2001)</option>
+                                        <option value="worker2">Ramesh Patel (W2002)</option>
+                                        <option value="worker3">Anita Singh (W2003)</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Select Zone</label>
+                                    <select class="form-select">
+                                        <option value="">Select Zone</option>
+                                        <option value="zone1">East Zone</option>
+                                        <option value="zone2">West Zone</option>
+                                        <option value="zone3">North Zone</option>
+                                        <option value="zone4">South Zone</option>
+                                    </select>
+                                </div>
+                                <button class="btn btn-primary">Assign Zone</button>
+                            </div>
+
+                            <div class="col-md-6">
+                                <h5>Assign Green Champion to Zone</h5>
+                                <div class="mb-3">
+                                    <label class="form-label">Select Green Champion</label>
+                                    <select class="form-select">
+                                        <option value="">Select Champion</option>
+                                        <option value="champ1">Arun Mehta (GC3001)</option>
+                                        <option value="champ2">Laxmi Devi (GC3002)</option>
+                                        <option value="champ3">Vikram Joshi (GC3003)</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Select Zone</label>
+                                    <select class="form-select">
+                                        <option value="">Select Zone</option>
+                                        <option value="zone1">East Zone</option>
+                                        <option value="zone2">West Zone</option>
+                                        <option value="zone3">North Zone</option>
+                                        <option value="zone4">South Zone</option>
+                                    </select>
+                                </div>
+                                <button class="btn btn-primary">Assign Zone</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="industry-coordination-panel" class="detail-panel">
+                    <a href="#" class="back-button" data-back-to-dashboard-main="admin-dashboard"><i class="fas fa-arrow-left"></i> Back</a>
+                    <h3>Industry Coordination</h3>
+
+                    <div class="card mb-4">
+                        <div class="card-header bg-primary text-white">
+                            Recycling Industry Partners
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="industry-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Industry Name</th>
+                                            <th>Type</th>
+                                            <th>Contact</th>
+                                            <th>Materials Accepted</th>
+                                            <th>Rate (per kg)</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>GreenTech Recyclers</td>
+                                            <td>Plastic</td>
+                                            <td>Ravi Sharma<br>9876543210</td>
+                                            <td>PET, HDPE, PP</td>
+                                            <td>₹18</td>
+                                            <td><span class="badge bg-success">Active</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>EcoPaper Mills</td>
+                                            <td>Paper</td>
+                                            <td>Anjali Mehta<br>8765432109</td>
+                                            <td>Newspaper, Cardboard, Mixed Paper</td>
+                                            <td>₹12</td>
+                                            <td><span class="badge bg-success">Active</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>MetalWorks India</td>
+                                            <td>Metal</td>
+                                            <td>Vikram Singh<br>7654321098</td>
+                                            <td>Aluminum, Steel, Copper</td>
+                                            <td>₹25-80</td>
+                                            <td><span class="badge bg-success">Active</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>GlassCraft Industries</td>
+                                            <td>Glass</td>
+                                            <td>Priya Reddy<br>6543210987</td>
+                                            <td>Clear, Brown, Green Glass</td>
+                                            <td>₹8</td>
+                                            <td><span class="badge bg-warning">Limited</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4>Monthly Purchase Reports</h4>
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Month</th>
+                                            <th>Plastic (kg)</th>
+                                            <th>Paper (kg)</th>
+                                            <th>Metal (kg)</th>
+                                            <th>Glass (kg)</th>
+                                            <th>Total Value</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>July 2023</td>
+                                            <td>1,250</td>
+                                            <td>2,100</td>
+                                            <td>450</td>
+                                            <td>800</td>
+                                            <td>₹68,400</td>
+                                        </tr>
+                                        <tr>
+                                            <td>June 2023</td>
+                                            <td>1,100</td>
+                                            <td>1,950</td>
+                                            <td>380</td>
+                                            <td>720</td>
+                                            <td>₹59,800</td>
+                                        </tr>
+                                        <tr>
+                                            <td>May 2023</td>
+                                            <td>980</td>
+                                            <td>1,800</td>
+                                            <td>350</td>
+                                            <td>650</td>
+                                            <td>₹54,200</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4>Add New Industry Partner</h4>
+                    <div class="card">
+                        <div class="card-body">
+                            <form>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="form-label">Industry Name</label>
+                                            <input type="text" class="form-control">
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Industry Type</label>
+                                            <select class="form-select">
+                                                <option value="">Select Type</option>
+                                                <option value="plastic">Plastic Recycling</option>
+                                                <option value="paper">Paper Recycling</option>
+                                                <option value="metal">Metal Recycling</option>
+                                                <option value="glass">Glass Recycling</option>
+                                                <option value="ewaste">E-Waste Recycling</option>
+                                                <option value="other">Other</option>
+                                            </select>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Contact Person</label>
+                                            <input type="text" class="form-control">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="form-label">Contact Number</label>
+                                            <input type="tel" class="form-control">
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Materials Accepted</label>
+                                            <input type="text" class="form-control" placeholder="Comma separated list">
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Rate per kg (₹)</label>
+                                            <input type="number" class="form-control">
+                                        </div>
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary">Add Industry Partner</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="compliance-reports-panel" class="detail-panel">
+                    <a href="#" class="back-button" data-back-to-dashboard-main="admin-dashboard"><i class="fas fa-arrow-left"></i> Back</a>
+                    <h3>Compliance Reports</h3>
+
+                    <div class="card mb-4">
+                        <div class="card-header bg-primary text-white">
+                            Generate Compliance Reports
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Report Type</label>
+                                        <select class="form-select" id="report-type">
+                                            <option value="">Select Report Type</option>
+                                            <option value="monthly">Monthly Compliance Report</option>
+                                            <option value="quarterly">Quarterly Performance Report</option>
+                                            <option value="waste">Waste Collection Report</option>
+                                            <option value="segregation">Segregation Compliance Report</option>
+                                            <option value="industry">Industry Coordination Report</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">Time Period</label>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <input type="month" class="form-control" id="report-month" value="2023-08">
+                                            </div>
+                                            <div class="col-md-6">
+                                                <select class="form-select" id="report-quarter">
+                                                    <option value="Q1">Quarter 1 (Jan-Mar)</option>
+                                                    <option value="Q2">Quarter 2 (Apr-Jun)</option>
+                                                    <option value="Q3" selected>Quarter 3 (Jul-Sep)</option>
+                                                    <option value="Q4">Quarter 4 (Oct-Dec)</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Zone</label>
+                                        <select class="form-select" id="report-zone">
+                                            <option value="all">All Zones</option>
+                                            <option value="east">East Zone</option>
+                                            <option value="west">West Zone</option>
+                                            <option value="north">North Zone</option>
+                                            <option value="south">South Zone</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">Format</label>
+                                        <div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="reportFormat" id="format-pdf" value="pdf" checked>
+                                                <label class="form-check-label" for="format-pdf">PDF</label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="reportFormat" id="format-excel" value="excel">
+                                                <label class="form-check-label" for="format-excel">Excel</label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="reportFormat" id="format-csv" value="csv">
+                                                <label class="form-check-label" for="format-csv">CSV</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button class="btn btn-primary" id="generate-report-btn">Generate Report</button>
+                        </div>
+                    </div>
+
+                    <h4>Recent Reports</h4>
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="compliance-report">
+                                <div class="d-flex justify-content-between">
+                                    <h5>Monthly Compliance Report - July 2023</h5>
+                                    <div>
+                                        <button class="btn btn-sm btn-primary"><i class="fas fa-download me-1"></i> Download</button>
+                                        <button class="btn btn-sm btn-secondary"><i class="fas fa-eye me-1"></i> View</button>
+                                    </div>
+                                </div>
+                                <p>Generated on: August 5, 2023 | Format: PDF | Zones: All</p>
+                            </div>
+
+                            <div class="compliance-report">
+                                <div class="d-flex justify-content-between">
+                                    <h5>Quarterly Performance Report - Q2 2023</h5>
+                                    <div>
+                                        <button class="btn btn-sm btn-primary"><i class="fas fa-download me-1"></i> Download</button>
+                                        <button class="btn btn-sm btn-secondary"><i class="fas fa-eye me-1"></i> View</button>
+                                    </div>
+                                </div>
+                                <p>Generated on: July 10, 2023 | Format: Excel | Zones: All</p>
+                            </div>
+
+                            <div class="compliance-report">
+                                <div class="d-flex justify-content-between">
+                                    <h5>Waste Collection Report - East Zone - June 2023</h5>
+                                    <div>
+                                        <button class="btn btn-sm btn-primary"><i class="fas fa-download me-1"></i> Download</button>
+                                        <button class="btn btn-sm btn-secondary"><i class="fas fa-eye me-1"></i> View</button>
+                                    </div>
+                                </div>
+                                <p>Generated on: July 5, 2023 | Format: PDF | Zones: East</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Champion Dashboard -->
+        <div class="container user-dashboard" id="champion-dashboard">
+            <a class="back-to-login"><i class="fas fa-arrow-left"></i> Back to Login</a>
+            <div class="dashboard-header">
+                <h2><i class="fas fa-hands-helping me-2"></i> Green Champion Dashboard</h2>
+                <p>Welcome, Green Champion! Thank you for volunteering to drive change in your community</p>
+            </div>
+
+            <div class="row" id="main-dashboard-menu-champion">
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-card-header champion-card">
+                            <i class="fas fa-calendar-alt fa-2x mb-2"></i>
+                            <h5>Community Engagement</h5>
+                        </div>
+                        <div class="feature-card-body">
+                            <p>Organize awareness programs and community events</p>
+                            <button class="btn btn-champion w-100" data-panel-target="community-engagement-panel">Manage Events</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-card-header champion-card">
+                            <i class="fas fa-chalkboard-teacher fa-2x mb-2"></i>
+                            <h5>Awareness Sessions</h5>
+                        </div>
+                        <div class="feature-card-body">
+                            <p>Conduct sessions on waste segregation practices</p>
+                            <button class="btn btn-champion w-100" data-panel-target="awareness-sessions-panel">Schedule Sessions</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-card-header champion-card">
+                            <i class="fas fa-clipboard-check fa-2x mb-2"></i>
+                            <h5>Compliance Monitoring</h5>
+                        </div>
+                        <div class="feature-card-body">
+                            <p>Monitor segregation compliance in your assigned area</p>
+                            <button class="btn btn-champion w-100" data-panel-target="compliance-monitoring-panel">Monitor Compliance</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-card-header champion-card">
+                            <i class="fas fa-hands-helping fa-2x mb-2"></i>
+                            <h5>Volunteer Coordination</h5>
+                        </div>
+                        <div class="feature-card-body">
+                            <p>Coordinate with other volunteers in your area</p>
+                            <button class="btn btn-champion w-100" data-panel-target="volunteer-coordination-panel">Manage Volunteers</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-card-header champion-card">
+                            <i class="fas fa-trophy fa-2x mb-2"></i>
+                            <h5>Achievements & Rewards</h5>
+                        </div>
+                        <div class="feature-card-body">
+                            <p>Track your impact and earned rewards</p>
+                            <button class="btn btn-champion w-100" data-panel-target="achievements-rewards-panel">View Achievements</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-card-header champion-card">
+                            <i class="fas fa-comment-dots fa-2x mb-2"></i>
+                            <h5>Feedback & Reporting</h5>
+                        </div>
+                        <div class="feature-card-body">
+                            <p>Provide feedback and report community issues</p>
+                            <button class="btn btn-champion w-100" data-panel-target="feedback-reporting-panel">Submit Feedback</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="community-engagement-panel" class="detail-panel">
+                <a href="#" class="back-button" data-back-to-dashboard-main="champion-dashboard"><i class="fas fa-arrow-left"></i> Back</a>
+                <h3>Community Engagement</h3>
+
+                <div class="card mb-4">
+                    <div class="card-header bg-success text-white">
+                        Organize Community Event
+                    </div>
+                    <div class="card-body">
+                        <form id="community-event-form">
+                            <div class="mb-3">
+                                <label class="form-label">Event Type</label>
+                                <select class="form-select" id="event-type">
+                                    <option value="">Select Event Type</option>
+                                    <option value="Community Cleanup Drive">Community Cleanup Drive</option>
+                                    <option value="Waste Management Workshop">Waste Management Workshop</option>
+                                    <option value="Awareness Campaign">Awareness Campaign</option>
+                                    <option value="Other Event">Other Event</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Event Name</label>
+                                <input type="text" class="form-control" id="event-name" placeholder="Enter event name">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Date and Time</label>
+                                <input type="datetime-local" class="form-control" id="event-datetime">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Location</label>
+                                <input type="text" class="form-control" id="event-location" placeholder="Enter event location">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Expected Participants</label>
+                                <input type="number" class="form-control" id="event-participants" placeholder="Enter number of expected participants">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Description</label>
+                                <textarea class="form-control" id="event-description" rows="3" placeholder="Describe the event"></textarea>
+                            </div>
+                            <button type="button" class="btn btn-success" id="create-event-btn">Create Event</button>
+                        </form>
+                    </div>
+                </div>
+
+                <h4>Upcoming Community Events</h4>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="event-calendar mb-4">
+                            <div class="calendar-day">Sun</div>
+                            <div class="calendar-day">Mon</div>
+                            <div class="calendar-day">Tue</div>
+                            <div class="calendar-day">Wed</div>
+                            <div class="calendar-day">Thu</div>
+                            <div class="calendar-day">Fri</div>
+                            <div class="calendar-day">Sat</div>
+
+                            <div class="calendar-day"></div>
+                            <div class="calendar-day"></div>
+                            <div class="calendar-day">1</div>
+                            <div class="calendar-day">2</div>
+                            <div class="calendar-day">3</div>
+                            <div class="calendar-day">4</div>
+                            <div class="calendar-day">5</div>
+
+                            <div class="calendar-day">6</div>
+                            <div class="calendar-day">7</div>
+                            <div class="calendar-day">8</div>
+                            <div class="calendar-day">9</div>
+                            <div class="calendar-day">10</div>
+                            <div class="calendar-day">11</div>
+                            <div class="calendar-day">12</div>
+
+                            <div class="calendar-day">13</div>
+                            <div class="calendar-day">14</div>
+                            <div class="calendar-day">15</div>
+                            <div class="calendar-day active">16</div>
+                            <div class="calendar-day">17</div>
+                            <div class="calendar-day">18</div>
+                            <div class="calendar-day">19</div>
+
+                            <div class="calendar-day">20</div>
+                            <div class="calendar-day">21</div>
+                            <div class="calendar-day">22</div>
+                            <div class="calendar-day">23</div>
+                            <div class="calendar-day">24</div>
+                            <div class="calendar-day">25</div>
+                            <div class="calendar-day">26</div>
+
+                            <div class="calendar-day">27</div>
+                            <div class="calendar-day">28</div>
+                            <div class="calendar-day">29</div>
+                            <div class="calendar-day">30</div>
+                            <div class="calendar-day">31</div>
+                        </div>
+
+                        <div class="list-group" id="upcoming-events-list">
+                            <!-- Events will be dynamically added here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="awareness-sessions-panel" class="detail-panel">
+                <a href="#" class="back-button" data-back-to-dashboard-main="champion-dashboard"><i class="fas fa-arrow-left"></i> Back</a>
+                <h3>Awareness Sessions</h3>
+
+                <div class="card mb-4">
+                    <div class="card-header bg-success text-white">
+                        Schedule Awareness Session
+                    </div>
+                    <div class="card-body">
+                        <form id="awareness-session-form">
+                            <div class="mb-3">
+                                <label class="form-label">Session Topic</label>
+                                <select class="form-select" id="session-topic">
+                                    <option value="">Select Topic</option>
+                                    <option value="Waste Segregation Basics">Waste Segregation Basics</option>
+                                    <option value="Home Composting Techniques">Home Composting Techniques</option>
+                                    <option value="Recycling Best Practices">Recycling Best Practices</option>
+                                    <option value="Handling Hazardous Waste">Handling Hazardous Waste</option>
+                                    <option value="Other Topic">Other Topic</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Date and Time</label>
+                                <input type="datetime-local" class="form-control" id="session-datetime">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Location</label>
+                                <input type="text" class="form-control" id="session-location" placeholder="Enter session location">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Expected Attendees</label>
+                                <input type="number" class="form-control" id="session-attendees" placeholder="Enter number of expected attendees">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Session Materials Needed</label>
+                                <textarea class="form-control" id="session-materials" rows="2" placeholder="List any materials needed"></textarea>
+                            </div>
+                            <button type="button" class="btn btn-success" id="schedule-session-btn">Schedule Session</button>
+                        </form>
+                    </div>
+                </div>
+                <h4>Upcoming Awareness Sessions</h4>
+                <div class="card">
+                    <div class="card-body">
+                        <ul class="session-list" id="upcoming-sessions-list">
+                            <!-- Sessions will be dynamically added here -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div id="compliance-monitoring-panel" class="detail-panel">
+                <a href="#" class="back-button" data-back-to-dashboard-main="champion-dashboard"><i class="fas fa-arrow-left"></i> Back</a>
+                <h3>Compliance Monitoring</h3>
+
+                <div class="card mb-4">
+                    <div class="card-header bg-success text-white">
+                        Monitor Segregation Compliance
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label class="form-label">Select Area for Monitoring</label>
+                            <select class="form-select">
+                                <option value="">Select Area</option>
+                                <option value="area1">Green Avenue</option>
+                                <option value="area2">Park Road</option>
+                                <option value="area3">Commercial Street</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Compliance Check</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="check1">
+                                <label class="form-check-label" for="check1">Proper segregation of wet and dry waste</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="check2">
+                                <label class="form-check-label" for="check2">Use of designated waste bins</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="check3">
+                                <label class="form-check-label" for="check3">Cleanliness around waste collection points</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="check4">
+                                <label class="form-check-label" for="check4">Proper storage of waste before collection</label>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Overall Compliance Rating</label>
+                            <div class="rating-system">
+                                <span class="rating-star" data-value="1"><i class="fas fa-star"></i></span>
+                                <span class="rating-star" data-value="2"><i class="fas fa-star"></i></span>
+                                <span class="rating-star" data-value="3"><i class="fas fa-star"></i></span>
+                                <span class="rating-star" data-value="4"><i class="fas fa-star"></i></span>
+                                <span class="rating-star" data-value="5"><i class="fas fa-star"></i></span>
+                            </div>
+                            <div id="compliance-rating-text">Please select a rating</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Observations</label>
+                            <textarea class="form-control" rows="3" placeholder="Record your observations"></textarea>
+                        </div>
+
+                        <button class="btn btn-success">Submit Compliance Report</button>
+                    </div>
+                </div>
+
+                <h4>Recent Compliance Reports</h4>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Area</th>
+                                        <th>Compliance Rating</th>
+                                        <th>Observations</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>15 Aug 2023</td>
+                                        <td>Green Avenue</td>
+                                        <td>
+                                            <span class="text-warning">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                            </span>
+                                        </td>
+                                        <td>Excellent compliance observed</td>
+                                        <td><span class="badge bg-success">Submitted</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>10 Aug 2023</td>
+                                        <td>Park Road</td>
+                                        <td>
+                                            <span class="text-warning">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="far fa-star"></i>
+                                            </span>
+                                        </td>
+                                        <td>Good overall, some issues with plastic segregation</td>
+                                        <td><span class="badge bg-success">Submitted</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>05 Aug 2023</td>
+                                        <td>Commercial Street</td>
+                                        <td>
+                                            <span class="text-warning">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="far fa-star"></i>
+                                                <i class="far fa-star"></i>
+                                            </span>
+                                        </td>
+                                        <td>Mixed waste observed from several shops</td>
+                                        <td><span class="badge bg-success">Submitted</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="volunteer-coordination-panel" class="detail-panel">
+                <a href="#" class="back-button" data-back-to-dashboard-main="champion-dashboard"><i class="fas fa-arrow-left"></i> Back</a>
+                <h3>Volunteer Coordination</h3>
+
+                <div class="card mb-4">
+                    <div class="card-header bg-success text-white">
+                        Manage Volunteers in Your Area
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label class="form-label">Assign Volunteers to Tasks</label>
+                            <select class="form-select mb-2">
+                                <option value="">Select Task</option>
+                                <option value="cleanup">Community Cleanup - Aug 20</option>
+                                <option value="workshop">Segregation Workshop - Aug 25</option>
+                                <option value="monitoring">Compliance Monitoring - Weekly</option>
+                            </select>
+
+                            <select class="form-select" multiple>
+                                <option value="vol1">Arun Mehta</option>
+                                <option value="vol2">Laxmi Devi</option>
+                                <option value="vol3">Vikram Joshi</option>
+                                <option value="vol4">Priya Reddy</option>
+                            </select>
+                        </div>
+
+                        <button class="btn btn-success mb-4">Assign Volunteers</button>
+
+                        <h5>Volunteer Communication</h5>
+                        <div class="mb-3">
+                            <textarea class="form-control" rows="3" placeholder="Type message for volunteers"></textarea>
+                        </div>
+                        <button class="btn btn-outline-success">Send Message</button>
+                    </div>
+                </div>
+
+                <h4>Volunteers in Your Area</h4>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="volunteer-grid">
+                            <div class="volunteer-card">
+                                <img src="https://via.placeholder.com/80" class="rounded-circle mb-2" alt="Volunteer">
+                                <h5>Arun Mehta</h5>
+                                <p>Active since: Jan 2023</p>
+                                <p>Tasks completed: 12</p>
+                                <p>Rating: <span class="text-warning">★★★★★</span></p>
+                                <button class="btn btn-sm btn-success">Contact</button>
+                            </div>
+
+                            <div class="volunteer-card">
+                                <img src="https://via.placeholder.com/80" class="rounded-circle mb-2" alt="Volunteer">
+                                <h5>Laxmi Devi</h5>
+                                <p>Active since: Mar 2023</p>
+                                <p>Tasks completed: 8</p>
+                                <p>Rating: <span class="text-warning">★★★★☆</span></p>
+                                <button class="btn btn-sm btn-success">Contact</button>
+                            </div>
+
+                            <div class="volunteer-card">
+                                <img src="https://via.placeholder.com/80" class="rounded-circle mb-2" alt="Volunteer">
+                                <h5>Vikram Joshi</h5>
+                                <p>Active since: Dec 2022</p>
+                                <p>Tasks completed: 15</p>
+                                <p>Rating: <span class="text-warning">★★★★★</span></p>
+                                <button class="btn btn-sm btn-success">Contact</button>
+                            </div>
+
+                            <div class="volunteer-card">
+                                <img src="https://via.placeholder.com/80" class="rounded-circle mb-2" alt="Volunteer">
+                                <h5>Priya Reddy</h5>
+                                <p>Active since: Feb 2023</p>
+                                <p>Tasks completed: 6</p>
+                                <p>Rating: <span class="text-warning">★★★★☆</span></p>
+                                <button class="btn btn-sm btn-success">Contact</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="achievements-rewards-panel" class="detail-panel">
+                <a href="#" class="back-button" data-back-to-dashboard-main="champion-dashboard"><i class="fas fa-arrow-left"></i> Back</a>
+                <h3>Achievements & Rewards</h3>
+
+                <div class="card mb-4">
+                    <div class="card-header bg-success text-white">
+                        Your Impact & Recognition
+                    </div>
+                    <div class="card-body">
+                        <div class="row text-center mb-4">
+                            <div class="col-md-4">
+                                <h2>15</h2>
+                                <p>Events Organized</p>
+                            </div>
+                            <div class="col-md-4">
+                                <h2>240</h2>
+                                <p>People Reached</p>
+                            </div>
+                            <div class="col-md-4">
+                                <h2>92%</h2>
+                                <p>Area Compliance</p>
+                            </div>
+                        </div>
+
+                        <h5>Your Achievements</h5>
+                        <div class="d-flex flex-wrap mb-4">
+                            <span class="achievement-badge"><i class="fas fa-award me-1"></i> First Event</span>
+                            <span class="achievement-badge"><i class="fas fa-award me-1"></i> Community Star</span>
+                            <span class="achievement-badge"><i class="fas fa-award me-1"></i> Waste Warrior</span>
+                            <span class="achievement-badge"><i class="fas fa-award me-1"></i> Education Champion</span>
+                            <span class="achievement-badge"><i class="fas fa-award me-1"></i> Consistency Master</span>
+                        </div>
+
+                        <h5>Your Rewards</h5>
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Reward</th>
+                                        <th>Points</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>15 Aug 2023</td>
+                                        <td>₹500 Gift Voucher</td>
+                                        <td>500</td>
+                                        <td><span class="badge bg-success">Redeemed</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>10 Jul 2023</td>
+                                        <td>Eco-friendly Kit</td>
+                                        <td>300</td>
+                                        <td><span class="badge bg-success">Received</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>05 Jun 2023</td>
+                                        <td>Movie Tickets</td>
+                                        <td>200</td>
+                                        <td><span class="badge bg-success">Redeemed</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <h4>Available Rewards</h4>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="card mb-3">
+                                    <div class="card-body text-center">
+                                        <h5>₹1000 Shopping Voucher</h5>
+                                        <p>1000 points</p>
+                                        <button class="btn btn-success btn-sm">Redeem</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card mb-3">
+                                    <div class="card-body text-center">
+                                        <h5>Smart Watch</h5>
+                                        <p>1500 points</p>
+                                        <button class="btn btn-success btn-sm">Redeem</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card mb-3">
+                                    <div class="card-body text-center">
+                                        <h5>Weekend Getaway</h5>
+                                        <p>2000 points</p>
+                                        <button class="btn btn-success btn-sm">Redeem</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="feedback-reporting-panel" class="detail-panel">
+                <a href="#" class="back-button" data-back-to-dashboard-main="champion-dashboard"><i class="fas fa-arrow-left"></i> Back</a>
+                <h3>Feedback & Reporting</h3>
+
+                <div class="card mb-4">
+                    <div class="card-header bg-success text-white">
+                        Submit Feedback or Report Issue
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label class="form-label">Type</label>
+                            <select class="form-select" id="feedback-type">
+                                <option value="">Select Type</option>
+                                <option value="General Feedback">General Feedback</option>
+                                <option value="Community Issue">Community Issue</option>
+                                <option value="Improvement Suggestion">Improvement Suggestion</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Title</label>
+                            <input type="text" class="form-control" id="feedback-title" placeholder="Enter title">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control" id="feedback-description" rows="4" placeholder="Provide details"></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Location (if applicable)</label>
+                            <input type="text" class="form-control" id="feedback-location" placeholder="Enter location">
+                        </div>
+
+                        <button class="btn btn-success" id="submit-feedback-btn">Submit Feedback</button>
+                    </div>
+                </div>
+
+                <h4>Your Previous Submissions</h4>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="list-group" id="previous-submissions-list">
+                            <!-- Submissions will be dynamically added here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>National Waste Management System</h5>
+                    <p>An initiative by the Government of India to promote sustainable waste management practices and create a cleaner environment.</p>
+                </div>
+                <div class="col-md-3">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white">Training Modules</a></li>
+                        <li><a href="#" class="text-white">Recycling Centers</a></li>
+                        <li><a href="#" class="text-white">Policy Guidelines</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Contact</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-phone me-2"></i>1800-WASTE-HELP</li>
+                        <li><i class="fas fa-envelope me-2"></i>support@wastemgmt.gov.in</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="mt-4 bg-light">
+            <p class="text-center mb-0">© 2023 Government of India. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <div class="modal fade" id="forgotPasswordModal" tabindex="-1" aria-labelledby="forgotPasswordModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="forgotPasswordModalLabel">Reset Password</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Enter your email address and we'll send you a link to reset your password.</p>
+                    <div class="mb-3">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-control" id="reset-email" placeholder="Enter your email address">
+                    </div>
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i> Password reset link will be sent to your registered email.
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="send-reset-link">Send Reset Link</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Global variables for Firebase
+        let app;
+        let db;
+        let auth;
+        let userType = 'citizen';
+
+        // Message Box UI Elements
+        const messageBoxOverlay = document.getElementById('messageBoxOverlay');
+        const messageText = document.getElementById('messageText');
+        const messageBoxClose = document.getElementById('messageBoxClose');
+
+        const showMessage = (message) => {
+            if (messageBoxOverlay) {
+                messageText.textContent = message;
+                messageBoxOverlay.style.display = 'flex';
+            }
+        };
+
+        if (messageBoxClose) {
+            messageBoxClose.addEventListener('click', () => {
+                messageBoxOverlay.style.display = 'none';
+            });
+        }
+
+        // --- Navigation Functions ---
+        const showDashboard = (dashboardId) => {
+            document.querySelectorAll('.user-dashboard, #login-section').forEach(section => {
+                section.style.display = 'none';
+            });
+            const dashboardEl = document.getElementById(dashboardId);
+            if (dashboardEl) {
+                dashboardEl.style.display = 'block';
+                document.querySelectorAll('.detail-panel').forEach(panel => {
+                    panel.style.display = 'none';
+                });
+                document.querySelector(`#main-dashboard-menu-${userType}`).style.display = 'flex';
+            }
+        };
+
+        const showDetailPanel = (panelId, parentDashboardId) => {
+            document.querySelectorAll('.user-dashboard, .detail-panel, #login-section').forEach(el => el.style.display = 'none');
+            document.getElementById(parentDashboardId).style.display = 'block';
+            document.querySelector(`#main-dashboard-menu-${userType}`).style.display = 'none';
+            const panel = document.getElementById(panelId);
+            if (panel) {
+                panel.style.display = 'block';
+                if (panelId === 'segregation-verification-panel' || panelId === 'compliance-monitoring-panel') {
+                    initRatingSystem(panelId);
+                }
+            }
+        };
+
+        // --- Dynamic Content Loaders ---
+        const loadComplaints = () => {
+            const complaintList = document.getElementById('complaint-list');
+            if (!complaintList) return;
+            const q = collection(db, "complaints");
+            onSnapshot(q, (querySnapshot) => {
+                complaintList.innerHTML = '';
+                querySnapshot.forEach((doc) => {
+                    const data = doc.data();
+                    const date = data.timestamp ? new Date(data.timestamp.seconds * 1000).toLocaleDateString() : 'N/A';
+                    const statusClass = data.status === 'Resolved' ? 'status-resolved' : data.status === 'In Progress' ? 'status-inprogress' : 'status-pending';
+                    const complaintItem = `
+                        <div class="complaint-item list-group-item">
+                            <div class="d-flex justify-content-between">
+                                <h5>${data.type}</h5>
+                                <span class="status-badge ${statusClass}">${data.status}</span>
+                            </div>
+                            <p>${data.description}</p>
+                            <small>Submitted on: ${date}</small>
+                        </div>
+                    `;
+                    complaintList.innerHTML += complaintItem;
+                });
+            });
+        };
+
+        const loadVerifications = () => {
+            const verificationsTableBody = document.querySelector('#verifications-table tbody');
+            if (!verificationsTableBody) return;
+            const q = collection(db, "verifications");
+            onSnapshot(q, (querySnapshot) => {
+                verificationsTableBody.innerHTML = '';
+                querySnapshot.forEach((doc) => {
+                    const data = doc.data();
+                    const date = data.timestamp ? new Date(data.timestamp.seconds * 1000).toLocaleDateString() : 'N/A';
+                    const verificationRow = `
+                        <tr>
+                            <td>${date}</td>
+                            <td>${data.citizen}</td>
+                            <td>
+                                <span class="text-warning">${'★'.repeat(data.rating)}${'☆'.repeat(5 - data.rating)}</span>
+                            </td>
+                            <td>${data.observations}</td>
+                        </tr>
+                    `;
+                    verificationsTableBody.innerHTML += verificationRow;
+                });
+            });
+        };
+
+        const loadRewardsPenalties = () => {
+            const rewardsPenaltiesTableBody = document.querySelector('#reward-penalty-table tbody');
+            if (!rewardsPenaltiesTableBody) return;
+            const q = collection(db, "rewards_penalties");
+            onSnapshot(q, (querySnapshot) => {
+                rewardsPenaltiesTableBody.innerHTML = '';
+                querySnapshot.forEach((doc) => {
+                    const data = doc.data();
+                    const date = data.timestamp ? new Date(data.timestamp.seconds * 1000).toLocaleDateString() : 'N/A';
+                    const statusBadge = data.type === 'reward' ? 'bg-success' : 'bg-danger';
+                    const rewardPenaltyRow = `
+                        <tr>
+                            <td>${date}</td>
+                            <td>${data.citizen}</td>
+                            <td><span class="badge ${statusBadge}">${data.type}</span></td>
+                            <td>${data.points}</td>
+                            <td>${data.reason}</td>
+                        </tr>
+                    `;
+                    rewardsPenaltiesTableBody.innerHTML += rewardPenaltyRow;
+                });
+            });
+        };
+
+        const loadPhotoDocs = () => {
+            const photoDocsTableBody = document.querySelector('#photo-docs-table tbody');
+            if (!photoDocsTableBody) return;
+            const q = collection(db, "photo_docs");
+            onSnapshot(q, (querySnapshot) => {
+                photoDocsTableBody.innerHTML = '';
+                querySnapshot.forEach((doc) => {
+                    const data = doc.data();
+                    const date = data.timestamp ? new Date(data.timestamp.seconds * 1000).toLocaleDateString() : 'N/A';
+                    const statusClass = data.status === 'Verified' ? 'bg-success' : 'bg-warning';
+                    const photoRow = `
+                        <tr>
+                            <td>${date}</td>
+                            <td>${data.location}</td>
+                            <td><span class="badge bg-secondary">Pending</span></td>
+                            <td><span class="badge bg-secondary">Pending</span></td>
+                            <td><span class="badge ${statusClass}">${data.status}</span></td>
+                        </tr>
+                    `;
+                    photoDocsTableBody.innerHTML += photoRow;
+                });
+            });
+        };
+        
+        const loadIssueReports = () => {
+            const issueReportsTableBody = document.querySelector('#issue-reports-table tbody');
+            if (!issueReportsTableBody) return;
+            const q = collection(db, "issue_reports");
+            onSnapshot(q, (querySnapshot) => {
+                issueReportsTableBody.innerHTML = '';
+                querySnapshot.forEach((doc) => {
+                    const data = doc.data();
+                    const date = data.timestamp ? new Date(data.timestamp.seconds * 1000).toLocaleDateString() : 'N/A';
+                    const statusClass = data.status === 'Resolved' ? 'bg-success' : 'bg-warning';
+                    const priorityClass = data.priority === 'high' ? 'bg-danger' : data.priority === 'medium' ? 'bg-warning' : 'bg-info';
+                    const reportRow = `
+                        <tr>
+                            <td>${date}</td>
+                            <td>${data.type}</td>
+                            <td>${data.location}</td>
+                            <td><span class="badge ${priorityClass}">${data.priority.charAt(0).toUpperCase() + data.priority.slice(1)}</span></td>
+                            <td><span class="badge ${statusClass}">${data.status}</span></td>
+                        </tr>
+                    `;
+                    issueReportsTableBody.innerHTML += reportRow;
+                });
+            });
+        };
+
+        const loadChampionContent = () => {
+            const upcomingEventsList = document.getElementById('upcoming-events-list');
+            const upcomingSessionsList = document.getElementById('upcoming-sessions-list');
+            if (upcomingEventsList) {
+                const qEvents = collection(db, "events");
+                onSnapshot(qEvents, (querySnapshot) => {
+                    upcomingEventsList.innerHTML = '';
+                    querySnapshot.forEach((doc) => {
+                        const data = doc.data();
+                        const eventItem = `
+                            <div class="list-group-item">
+                                <div class="d-flex justify-content-between">
+                                    <h5>${data.name}</h5>
+                                    <span class="badge bg-primary">Scheduled</span>
+                                </div>
+                                <p><strong>Date:</strong> ${data.datetime}</p>
+                                <p><strong>Location:</strong> ${data.location}</p>
+                                <p><strong>Expected Participants:</strong> ${data.participants}</p>
+                            </div>
+                        `;
+                        upcomingEventsList.innerHTML += eventItem;
+                    });
+                });
+            }
+
+            if (upcomingSessionsList) {
+                const qSessions = collection(db, "sessions");
+                onSnapshot(qSessions, (querySnapshot) => {
+                    upcomingSessionsList.innerHTML = '';
+                    querySnapshot.forEach((doc) => {
+                        const data = doc.data();
+                        const sessionItem = `
+                            <li class="session-item">
+                                <h5>${data.topic}</h5>
+                                <p><strong>Date:</strong> ${data.datetime}</p>
+                                <p><strong>Location:</strong> ${data.location}</p>
+                                <p><strong>Expected Attendees:</strong> ${data.attendees}</p>
+                                <p><strong>Status:</strong> <span class="badge bg-primary">Scheduled</span></p>
+                            </li>
+                        `;
+                        upcomingSessionsList.innerHTML += sessionItem;
+                    });
+                });
+            }
+        };
+        
+        // --- Form Submission Handlers ---
+        const submitComplaint = async () => {
+            const complaintType = document.getElementById('complaint-type').value;
+            const complaintDescription = document.getElementById('complaint-description').value;
+            const complaintLocation = document.getElementById('complaint-location').value;
+            if (!complaintType || !complaintDescription) {
+                showMessage('Please fill in all required fields');
+                return;
+            }
+            try {
+                await addDoc(collection(db, "complaints"), {
+                    type: complaintType,
+                    description: complaintDescription,
+                    location: complaintLocation,
+                    timestamp: serverTimestamp(),
+                    status: 'Pending'
+                });
+                showMessage('Complaint submitted successfully!');
+                document.getElementById('complaint-form').reset();
+            } catch (e) {
+                console.error("Error adding document: ", e);
+                showMessage("Error submitting complaint. Please try again.");
+            }
+        };
+
+        const submitVerification = async () => {
+            const citizen = document.getElementById('citizen-select').value;
+            const rating = document.querySelector('#segregation-verification-panel .rating-system .rating-star.active')?.dataset.value;
+            const observations = document.getElementById('segregation-observations').value;
+            if (!citizen || !rating) {
+                showMessage('Please select a citizen and a rating');
+                return;
+            }
+            try {
+                await addDoc(collection(db, "verifications"), {
+                    citizen,
+                    rating: parseInt(rating),
+                    observations,
+                    timestamp: serverTimestamp()
+                });
+                showMessage('Segregation verification submitted successfully!');
+                document.getElementById('segregation-verification-panel').querySelector('form').reset();
+                document.querySelector('#segregation-verification-panel .rating-system').innerHTML = `
+                    <span class="rating-star" data-value="1"><i class="fas fa-star"></i></span>
+                    <span class="rating-star" data-value="2"><i class="fas fa-star"></i></span>
+                    <span class="rating-star" data-value="3"><i class="fas fa-star"></i></span>
+                    <span class="rating-star" data-value="4"><i class="fas fa-star"></i></span>
+                    <span class="rating-star" data-value="5"><i class="fas fa-star"></i></span>
+                `;
+                document.getElementById('rating-text').textContent = 'Please select a rating';
+            } catch (e) {
+                console.error("Error adding document: ", e);
+                showMessage("Error submitting verification. Please try again.");
+            }
+        };
+
+        const submitRewardPenalty = async () => {
+            const citizen = document.getElementById('reward-citizen').value;
+            const actionType = document.getElementById('action-type').value;
+            const points = document.getElementById('reward-points').value;
+            const reason = document.getElementById('reward-reason').value;
+            if (!citizen || !actionType || !points) {
+                showMessage('Please fill in all required fields');
+                return;
+            }
+            try {
+                await addDoc(collection(db, "rewards_penalties"), {
+                    citizen,
+                    type: actionType,
+                    points: parseInt(points),
+                    reason,
+                    timestamp: serverTimestamp()
+                });
+                showMessage('Reward/penalty action submitted successfully!');
+                document.getElementById('reward-system-panel').querySelector('form').reset();
+            } catch (e) {
+                console.error("Error adding document: ", e);
+                showMessage("Error submitting action. Please try again.");
+            }
+        };
+
+        const submitPhotoDocumentation = async () => {
+            const collectionPoint = document.getElementById('collection-point').value;
+            const notes = document.getElementById('photo-notes').value;
+            if (!collectionPoint) {
+                showMessage('Please select a collection point');
+                return;
+            }
+            try {
+                await addDoc(collection(db, "photo_docs"), {
+                    location: collectionPoint,
+                    notes,
+                    timestamp: serverTimestamp(),
+                    status: 'Pending'
+                });
+                showMessage('Photos submitted successfully for collection point!');
+                document.getElementById('photo-documentation-panel').querySelector('form').reset();
+            } catch (e) {
+                console.error("Error adding document: ", e);
+                showMessage("Error submitting photo documentation. Please try again.");
+            }
+        };
+        
+        const submitIssueReport = async () => {
+            const issueType = document.getElementById('issue-type').value;
+            const issueLocation = document.getElementById('issue-location').value;
+            const issueDescription = document.getElementById('issue-description').value;
+            const issuePriority = document.getElementById('issue-priority').value;
+            if (!issueType || !issueLocation) {
+                showMessage('Please fill in all required fields');
+                return;
+            }
+            try {
+                await addDoc(collection(db, "issue_reports"), {
+                    type: issueType,
+                    location: issueLocation,
+                    description: issueDescription,
+                    priority: issuePriority,
+                    timestamp: serverTimestamp(),
+                    status: 'Pending'
+                });
+                showMessage('Issue report submitted successfully!');
+                document.getElementById('issue-reporting-panel').querySelector('form').reset();
+            } catch (e) {
+                console.error("Error adding document: ", e);
+                showMessage("Error submitting issue report. Please try again.");
+            }
+        };
+
+        const createCommunityEvent = async () => {
+            const eventType = document.getElementById('event-type').value;
+            const eventName = document.getElementById('event-name').value;
+            const eventDatetime = document.getElementById('event-datetime').value;
+            const eventLocation = document.getElementById('event-location').value;
+            const eventParticipants = document.getElementById('event-participants').value;
+            const eventDescription = document.getElementById('event-description').value;
+            if (!eventType || !eventName || !eventDatetime || !eventLocation) {
+                showMessage('Please fill in all required fields');
+                return;
+            }
+            try {
+                await addDoc(collection(db, "events"), {
+                    type: eventType,
+                    name: eventName,
+                    datetime: eventDatetime,
+                    location: eventLocation,
+                    participants: eventParticipants,
+                    description: eventDescription,
+                    timestamp: serverTimestamp()
+                });
+                showMessage('Community event created successfully!');
+                document.getElementById('community-event-form').reset();
+            } catch (e) {
+                console.error("Error adding document: ", e);
+                showMessage("Error creating event. Please try again.");
+            }
+        };
+
+        const scheduleAwarenessSession = async () => {
+            const sessionTopic = document.getElementById('session-topic').value;
+            const sessionDatetime = document.getElementById('session-datetime').value;
+            const sessionLocation = document.getElementById('session-location').value;
+            const sessionAttendees = document.getElementById('session-attendees').value;
+            const sessionMaterials = document.getElementById('session-materials').value;
+            if (!sessionTopic || !sessionDatetime || !sessionLocation) {
+                showMessage('Please fill in all required fields');
+                return;
+            }
+            try {
+                await addDoc(collection(db, "sessions"), {
+                    topic: sessionTopic,
+                    datetime: sessionDatetime,
+                    location: sessionLocation,
+                    attendees: sessionAttendees,
+                    materials: sessionMaterials,
+                    timestamp: serverTimestamp()
+                });
+                showMessage('Awareness session scheduled successfully!');
+                document.getElementById('awareness-session-form').reset();
+            } catch (e) {
+                console.error("Error adding document: ", e);
+                showMessage("Error scheduling session. Please try again.");
+            }
+        };
+
+        const initRatingSystem = (panelId) => {
+            const stars = document.querySelectorAll(`#${panelId} .rating-system .rating-star`);
+            const ratingText = document.getElementById(panelId === 'segregation-verification-panel' ? 'rating-text' : 'compliance-rating-text');
+            stars.forEach(star => {
+                star.addEventListener('click', function() {
+                    const value = this.getAttribute('data-value');
+                    stars.forEach(s => {
+                        if (s.getAttribute('data-value') <= value) {
+                            s.classList.add('active');
+                            s.innerHTML = '<i class="fas fa-star"></i>';
+                        } else {
+                            s.classList.remove('active');
+                            s.innerHTML = '<i class="far fa-star"></i>';
+                        }
+                    });
+                    const ratings = [
+                        'Poor - No segregation',
+                        'Fair - Minimal segregation',
+                        'Good - Partial segregation',
+                        'Very Good - Mostly segregated',
+                        'Excellent - Perfect segregation'
+                    ];
+                    ratingText.textContent = ratings[value - 1];
+                });
+            });
+        };
+
+        // --- Event Listeners and Page Logic ---
+        document.addEventListener('DOMContentLoaded', () => {
+            // Login page logic
+            const loginTypeButtons = document.querySelectorAll('.login-type-btn');
+            const loginTitle = document.getElementById('login-title');
+            const loginButton = document.getElementById('login-button');
+            const emailLabel = document.getElementById('email-label');
+            const emailInput = document.getElementById('email');
+
+            let userType = 'citizen';
+
+            const updateLoginButton = () => {
+                loginButton.className = 'btn w-100 ' + (userType === 'citizen' ? 'btn-citizen' : userType === 'worker' ? 'btn-worker' : userType === 'admin' ? 'btn-admin' : 'btn-champion');
+                loginButton.textContent = 'Sign In to Dashboard';
+            };
+            updateLoginButton();
+            
+            loginTypeButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    loginTypeButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    userType = this.dataset.type;
+                    loginTitle.textContent = userType.charAt(0).toUpperCase() + userType.slice(1) + ' Login';
+                    if (userType === 'citizen') {
+                        emailInput.placeholder = "Enter your email address";
+                        emailLabel.textContent = "Email Address";
+                    } else if (userType === 'worker') {
+                        emailInput.placeholder = "Enter your worker ID";
+                        emailLabel.textContent = "Worker ID";
+                    } else if (userType === 'admin') {
+                        emailInput.placeholder = "Enter your admin username";
+                        emailLabel.textContent = "Username";
+                    } else {
+                        emailInput.placeholder = "Enter your volunteer ID";
+                        emailLabel.textContent = "Volunteer ID";
+                    }
+                    updateLoginButton();
+                });
+            });
+
+            loginButton.addEventListener('click', () => {
+                if (emailInput.value.trim() === '' || document.getElementById('password').value === '') {
+                    showMessage('Please enter both credentials and password');
+                    return;
+                }
+                showDashboard(userType + '-dashboard');
+                loadDashboardData(userType);
+            });
+
+            // Back to login handler
+            document.querySelectorAll('.back-to-login').forEach(button => {
+                button.addEventListener('click', () => {
+                    showDashboard('login-section');
+                });
+            });
+
+            // General event listener for all other buttons
+            document.body.addEventListener('click', (event) => {
+                const target = event.target.closest('button, a');
+                if (!target) return;
+                
+                const panelTarget = target.dataset.panelTarget;
+                const action = target.dataset.action;
+                const backToDashboardMain = target.dataset.backToDashboardMain;
+
+                if (panelTarget) {
+                    const parentDashboard = target.closest('.user-dashboard').id;
+                    showDetailPanel(panelTarget, parentDashboard);
+                } else if (backToDashboardMain) {
+                    showDashboard(backToDashboardMain);
+                } else if (target.id === 'submit-complaint-btn') {
+                    submitComplaint();
+                } else if (target.id === 'submit-verification-btn') {
+                    submitVerification();
+                } else if (target.id === 'submit-reward-penalty-btn') {
+                    submitRewardPenalty();
+                } else if (target.id === 'submit-photos-btn') {
+                    submitPhotoDocumentation();
+                } else if (target.id === 'submit-issue-report-btn') {
+                    submitIssueReport();
+                } else if (target.id === 'create-event-btn') {
+                    createCommunityEvent();
+                } else if (target.id === 'schedule-session-btn') {
+                    scheduleAwarenessSession();
+                } else if (action) {
+                    showMessage(`Functionality for '${action}' is not yet implemented.`);
+                }
+            });
+        });
+
+        // Function to load data when a dashboard is shown
+        const loadDashboardData = (dashboardType) => {
+            if (dashboardType === 'citizen') {
+                loadComplaints();
+            } else if (dashboardType === 'worker') {
+                loadVerifications();
+                loadRewardsPenalties();
+                loadPhotoDocs();
+                loadIssueReports();
+            } else if (dashboardType === 'champion') {
+                loadChampionContent();
+            }
+        };
+
+        // --- Firebase Configuration ---
+        const firebaseConfig = {
+            apiKey: "AIzaSyAO5nXZ1MEGqswrOsqHdRJPViB2kmUe8_I",
+            authDomain: "waste-management-472816.firebaseapp.com",
+            projectId: "waste-management-472816",
+            storageBucket: "waste-management-472816.firebasestorage.app",
+            messagingSenderId: "10724782942",
+            appId: "1:10724782942:web:76840cb01c45b5b59815cf",
+            measurementId: "G-H2RG68ZG21"
+        };
+        
+        // Initialize Firebase
+        window.addEventListener('load', () => {
+            if (!firebaseConfig.projectId) {
+                console.error("Firebase config is missing. Please provide your configuration.");
+            } else {
+                try {
+                    app = initializeApp(firebaseConfig);
+                    db = getFirestore(app);
+                    auth = getAuth(app);
+                    onAuthStateChanged(auth, (user) => {
+                        if (!user) {
+                            signInAnonymously(auth).catch((error) => {
+                                console.error("Anonymous sign-in failed:", error);
+                            });
+                        }
+                    });
+                } catch (error) {
+                    console.error("Failed to initialize Firebase:", error);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
